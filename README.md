@@ -13,13 +13,13 @@ This repository serves as a living document of the network configuration, hardwa
 - [ ] Learn cloud engineering and devops concepts such as redundancy and availability
 
 ## Project Roadmap
-Each phase represents a milestone in the lab's evolution.
+Each section represents a milestone in the lab's evolution.
 
-| Phase | Status | Description | Link |
+| Section | Status | Description | Link |
 | :--- | :--- | :--- | :--- |
-| **Phase 1** | ✅ Complete | Hardware Inventory & Initial Boot | [View Phase 1](./docs/phase-1-hardware.md) |
-| **Phase 2** | ✅ Complete | Proxmox Installation & Set Up | [View Phase 2](./docs/phase-2-proxmox-installation.md) |
-| **Phase 3** | ⏳ Planning | Docker Containers & Media Stack | TBD |
+| **Section 1** | ✅ Complete | Hardware Inventory & Initial Boot | [View Section 1](./docs/section-1-hardware.md) |
+| **Section 2** | ✅ Complete | Proxmox Installation & Set Up | [View Section 2](./docs/section-2-proxmox-installation.md) |
+| **Section 3** | ⏳ Planning | Docker Containers & Media Stack | TBD |
 
 ## Hardware
 
@@ -33,6 +33,7 @@ This is the hardware that the server will be running on:
 | **RAM** | 16GB (2x 8GB) DDR4 | 3000 MHz, CL16 |
 | **Storage (Boot)** | 500GB Samsung 860 EVO | SATA SSD |
 | **Storage (Data)** | 2TB Seagate BarraCuda | 7200 RPM HDD |
+| **Storage (Data)** | 4TB (2x 2TB) Western Digital Red Plus | 7200 RPM HDD |
 | **Cooling** | CoolerMaster Hyper 212 | Air Tower |
 | **PSU** | CM Silent Pro M2 620W | 80+ Bronze |
 
