@@ -19,7 +19,7 @@ Each section represents a milestone in the lab's evolution.
 | :--- | :--- | :--- | :--- |
 | **Section 1** | ✅ Complete | Hardware Inventory & Initial Boot | [View Section 1](./docs/section-1-hardware.md) |
 | **Section 2** | ✅ Complete | Proxmox Installation & Set Up | [View Section 2](./docs/section-2-proxmox-installation.md) |
-| **Section 3** | ⏳ Planning | Docker Containers & Media Stack | TBD |
+| **Section 3** | ⏳ In Progress | VPN Configuration | [View Section 3](./docs/section-3-vpn.md) |
 
 ## Hardware
 
