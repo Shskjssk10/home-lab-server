@@ -1,4 +1,4 @@
-# Phase 1: Proxmox Installation & Set Up
+Phase# Section 1: Proxmox Installation & Set Up
 
 ## Table of Contents
 1. [Objectives](#objectives)
@@ -59,7 +59,7 @@ Invoke-WebRequest -Uri "https://github.com/pbatard/rufus/releases/download/v4.12
 
 **3. Flash the ISO to USB**
 
-![Screenshot of turning USB stick to bootable drive for Proxmox](../screenshot/phase-2/rufus-execution.png)
+![Screenshot of turning USB stick to bootable drive for Proxmox](../screenshot/section-2/rufus-execution.png)
 
 > [!IMPORTANT] 
 >"Write in DD Image mode" is automatically selected. Proxmox uses a specific file structure that often fails to boot if written in standard ISO mode. 
@@ -78,42 +78,42 @@ For MSI motherboards, navigate via "Advanced (F7)" > "SETTINGS" > "Save and Exit
 
 **3. Click on "Install Proxmox VE (Graphical)**
 
-![Screenshot of Proxmox Installation Method Selection](../screenshot/phase-2/proxmox-installation-method.png)
+![Screenshot of Proxmox Installation Method Selection](../screenshot/section-2/proxmox-installation-method.png)
 
 **4. Select drive for OS formatting**
 
 This instructs where the OS files and folders should be created in, preferably on a SSD. Other hard drives can be formatted and passed through later.
 
-![Screenshot of Proxmox Installation Drive Selection](../screenshot/phase-2/proxmox-installation-drive.png)
+![Screenshot of Proxmox Installation Drive Selection](../screenshot/section-2/proxmox-installation-drive.png)
 
 
 **5. Enter password and email address** 
 
 Password will be "root" user password. Email will be used to receive notifications regarding the Proxmox server. 
 
-![Screenshot of Proxmox Installation Password](../screenshot/phase-2/proxmox-installation-password.png)
+![Screenshot of Proxmox Installation Password](../screenshot/section-2/proxmox-installation-password.png)
 
 **6. Enter Server IP address** 
 
 IP address assigned here is the server's static IP addres. Enter other information such as netmask, gateway and DNS server. 
 
-![Screenshot of Proxmox Installation Network Configuration](../screenshot/phase-2/proxmox-installation-network.png)
+![Screenshot of Proxmox Installation Network Configuration](../screenshot/section-2/proxmox-installation-network.png)
 
 > [!NOTE] 
 > "Default Gateway", "DNS Server" and "Netmask" can be found via entering "ipconfig /all" in command prompt
 
 **7. Review the summary, then click "Install"** When confirmed, click on submit. An IP address will be displayed later to interact with the server via a web GUI.
 
-![Screenshot of Proxmox Installation Summary](../screenshot/phase-2/proxmox-installation-summary.png)
+![Screenshot of Proxmox Installation Summary](../screenshot/section-2/proxmox-installation-summary.png)
 
-![Screenshot of Proxmox Installation Installation Loading](../screenshot/phase-2/proxmox-installation-loading.png)
+![Screenshot of Proxmox Installation Installation Loading](../screenshot/section-2/proxmox-installation-loading.png)
 
 
 **8. Verifiy Installation is successful**
 
 The screen should flash the terminal with a screenshot similar to the image below. Verify by other visiting the link provided, or logging in via the root user. 
 
-![Screenshot of Successfuul Proxmox Installation](../screenshot/phase-2/proxmox-installation-successful.png)
+![Screenshot of Successfuul Proxmox Installation](../screenshot/section-2/proxmox-installation-successful.png)
 
 ## 4. Setting up Proxmox Environment
 
@@ -124,14 +124,14 @@ The screen should flash the terminal with a screenshot similar to the image belo
 
 Navigate to your node and click on "Subscriptions". Next, click on "Add"
 
-![Screenshot of Navigation o Add No-Subscription Repos](../screenshot/phase-2/proxmox-setup-add-no-subscription-repo.png)
+![Screenshot of Navigation o Add No-Subscription Repos](../screenshot/section-2/proxmox-setup-add-no-subscription-repo.png)
 
 
 **2. Select on No-Subscription Repositories**
 
 Repeat this step twice to select the two repositories highlighted in the screenshot below.
 
-![Screenshot of Two Required Repositories Added](../screenshot/phase-2/proxmox-setup-add-repo.png)
+![Screenshot of Two Required Repositories Added](../screenshot/section-2/proxmox-setup-add-repo.png)
 
 > [!NOTE]
 > Remember to disable enterprise repositories by selecting on them and clicking 'Disable'
@@ -140,7 +140,7 @@ Repeat this step twice to select the two repositories highlighted in the screens
 
 Reboot the server to refresh and enforce the changes.
 
-![Screenshot of Rebooting Server](../screenshot/phase-2/proxmox-setup-reboot.png)
+![Screenshot of Rebooting Server](../screenshot/section-2/proxmox-setup-reboot.png)
 
 **4. Update and Upgrade Repos**
 
@@ -161,10 +161,10 @@ Proxmox will show a “No valid subscription” popup on login. To remove it:
 nano /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js
 ```
 
-![Screenshot of Navigating to File](../screenshot/phase-2/proxmox-setup-navigate-file.png)
+![Screenshot of Navigating to File](../screenshot/section-2/proxmox-setup-navigate-file.png)
 
 > [!NOTE]
-> It is recommended to make a backup copy using the command `cp proxmoxlib.js proxmoxlib.js.bak`. A copy of the file is located in the repo under the directory `/script/phase-2/proxmoxlib.js`
+> It is recommended to make a backup copy using the command `cp proxmoxlib.js proxmoxlib.js.bak`. A copy of the file is located in the repo under the directory `/script/section-2/proxmoxlib.js`
 
 **2. Edit the Script**
 
@@ -174,7 +174,7 @@ Search for the phrase `No valid`. Edit the script 3 lines above to follow the fo
 res.data.status.toLowerCase() === 'active'
 ```
 
-![Screenshot of Editing Script](../screenshot/phase-2/proxmox-setup-editing-script.png)
+![Screenshot of Editing Script](../screenshot/section-2/proxmox-setup-editing-script.png)
 
 **3. Reboot server**
 
@@ -191,25 +191,25 @@ It is recommended to configure security settings following a Zero-Trust security
 
 Create an IPset group for authorised users to access the server
 
-![Screenshot of Adding IPset Group](../screenshot/phase-2/proxmox-security-add-ipset.png)
+![Screenshot of Adding IPset Group](../screenshot/section-2/proxmox-security-add-ipset.png)
 
 **2. Enter Details and Confirm**
 
 Enter the name and its comments. Afterwards click on 'Confirm'
 
-![Screenshot of Confirming IPset Group](../screenshot/phase-2/proxmox-security-confirm-ipset.png)
+![Screenshot of Confirming IPset Group](../screenshot/section-2/proxmox-security-confirm-ipset.png)
 
 **3. Add Firewall Rules**
 
 Following the screenshot, navigate to the page to beign adding firewall rules. Here you may configure such that only authorised users are allowed to access the server via authorised means.
 
-![Screenshot of Adding Firewall Rule](../screenshot/phase-2/proxmox-security-add-firewall.png)
+![Screenshot of Adding Firewall Rule](../screenshot/section-2/proxmox-security-add-firewall.png)
 
 **4. Confirm Firewall Rules**
 
 The screenshot allows the authorised users to access the server via the port 8006, allowing them to access the web GUI. Repeat these steps to deny traffic accordingly from unauthorised users. 
 
-![Screenshot of Confirm Firewall Rule](../screenshot/phase-2/proxmox-security-add-webgui-access.png)
+![Screenshot of Confirm Firewall Rule](../screenshot/section-2/proxmox-security-add-webgui-access.png)
 
 > [!NOTE]
 > The order of firewall rules matters. Ensure that the `ALLOW` rules are always before `DENY` and `REJECT` rules.
